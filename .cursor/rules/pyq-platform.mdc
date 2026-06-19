@@ -1,0 +1,62 @@
+---
+description: PYQ Discussion platform context — extend existing codebase, do not rebuild
+alwaysApply: true
+---
+
+# PYQ Discussion & Exam Preparation Platform
+
+Full-stack web app. **Extend and improve** existing architecture. Do not rebuild modules from scratch.
+
+## Tech Stack
+
+- **Frontend:** React, React Router, Bootstrap 5, Chart.js, Axios (`client/src/`)
+- **Backend:** Node.js, Express MVC (`server/controllers/`, `server/models/`, `server/routes/`)
+- **Database:** MongoDB + Mongoose (production). PostgreSQL is future-only — do not migrate existing collections in current sprints.
+- **Services:** Cloudinary, Gemini API, notifications
+
+## Repository Map
+
+```
+client/src/pages/       — route-level views
+client/src/components/  — reusable UI
+client/src/services/    — Axios API clients
+server/models/          — Mongoose schemas
+server/controllers/     — business logic
+server/services/        — reputation, notifications, gemini
+server/utils/           — pagination, helpers, constants
+```
+
+## Already Complete (do not rewrite)
+
+- JWT auth, roles (student / moderator / admin)
+- Questions, answers, votes, verify, comments, bookmarks, reports
+- Notifications, analytics dashboards
+- **Accepted answers** (`Question.acceptedAnswer`, accept API, UI badge, sort to top)
+- **Reputation** (`User.reputation`, `reputationService.js`, badges, leaderboard)
+- **Subject knowledge base** (`Subject` model, seed data, `/subjects` pages)
+- **Topic hierarchy** (`topic` / `subTopic` on questions, `FilterBar`, validation via `subjectResolver`)
+- Basic AI: explain, summarize, similar (`/api/ai`)
+
+## Development Rules
+
+1. Never rewrite existing modules unless required for the task.
+2. Preserve database compatibility and existing API contracts.
+3. Production-quality, maintainable code; meaningful naming; no overengineering.
+4. Match existing patterns (controllers + asyncHandler, paginated responses, Bootstrap UI).
+5. Comments only for non-obvious logic.
+6. Before implementing a roadmap item, grep the codebase to confirm it does not already exist.
+7. One feature per task when possible; preserve unrelated code.
+
+## Current Sprint Focus (Phase 2A)
+
+- **Full PYQ Repository** — dedicated `Pyq` model and `/api/pyqs`, `/pyqs` UI (see `phase-2a-pyq-spec.mdc`)
+- Admin user/subject management gaps (later in Phase 2A)
+
+## Phase 2B (not current sprint)
+
+Mock tests, study streaks, Socket.IO, PWA, Ctrl+K global search, extended AI (quiz, flashcards).
+
+## Reputation Rules (existing)
+
++10 answer upvote, +15 accepted answer, +20 verified answer, +5 useful comment.
+Badges: Bronze 50, Silver 200, Gold 500, Expert 1000, Newcomer 0.

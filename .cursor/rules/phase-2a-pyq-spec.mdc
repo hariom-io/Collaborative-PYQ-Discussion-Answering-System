@@ -1,0 +1,80 @@
+---
+description: Phase 2A technical spec — Full PYQ Repository module
+globs: server/models/Pyq.js,server/controllers/pyqController.js,server/routes/pyqRoutes.js,client/src/pages/Pyq*.js,client/src/components/Pyq*.js,client/src/services/pyqService.js
+alwaysApply: false
+---
+
+# Phase 2A: Full PYQ Repository
+
+## Purpose
+
+Separate **official PYQ bank** from **discussion questions**. Discussion stays on `/` and `/questions/:id`. PYQs live at `/pyqs` and `/pyqs/:id`.
+
+## Data Model (`server/models/Pyq.js`)
+
+| Field | Type | Required | Notes |
+|-------|------|----------|-------|
+| `title` | String | yes | Short label (max 200) |
+| `questionText` | String | yes | Full question body |
+| `exam` | String | yes | Enum: `EXAMS` in constants |
+| `year` | Number | yes | 1990–2100 |
+| `subject` | String | yes | Denormalized name |
+| `subjectRef` | ObjectId → Subject | yes | |
+| `topic` | String | no | Validated against subject |
+| `subTopic` | String | no | Validated against topic |
+| `marks` | Number | yes | min 1, max 100 |
+| `difficulty` | String | yes | easy / medium / hard |
+| `officialAnswer` | String | no | Official/key answer text |
+| `solution` | String | no | Detailed solution |
+| `questionImage` | `{ url, publicId }` | no | Single primary image (legacy field name) |
+| `images` | `[{ url, publicId }]` | no | Additional images (max 3 total) |
+| `author` | ObjectId → User | yes | Contributor |
+| `views` | Number | default 0 | |
+
+Indexes: `subjectRef`, `exam`, `year`, `topic`, text on `title` + `questionText`.
+
+## Subject Validation
+
+Use `server/utils/subjectResolver.js` (`resolveSubject`) — same rules as questions.
+
+## API (`/api/pyqs`)
+
+| Method | Path | Access | Description |
+|--------|------|--------|-------------|
+| GET | `/` | Public | List with filters: exam, year, subject, subjectSlug, topic, subTopic, difficulty, search, sort, page, limit |
+| GET | `/exams/list` | Public | Available exams |
+| POST | `/` | Private | Create PYQ |
+| GET | `/:id` | Public | Detail (increments views) |
+| PUT | `/:id` | Private | Author or admin |
+| DELETE | `/:id` | Admin | Delete |
+
+Sort options: `newest` (default), `oldest`, `most-viewed`, `marks-high`, `marks-low`.
+
+Response shape: `paginatedResponse` from `server/utils/pagination.js`.
+
+## Frontend Routes
+
+| Route | Page | Access |
+|-------|------|--------|
+| `/pyqs` | `Pyqs.js` | Public list + `PyqFilterBar` |
+| `/pyqs/:id` | `PyqDetail.js` | Public detail |
+| `/pyqs/add` | `AddPyq.js` | Protected |
+
+Components: `PyqCard.js`, `PyqFilterBar.js`.
+Service: `client/src/services/pyqService.js`.
+
+## Navigation
+
+- Sidebar: "PYQ Repository" → `/pyqs`
+- Subject detail PYQs tab: list from `recentPyqs`, link to `/pyqs?subject=...`
+
+## Subject Controller Updates
+
+`getSubjectBySlug`: add `pyqCount`, `recentPyqs` (from Pyq collection).
+`getSubjects`: optional `pyqCount` per subject.
+
+## Out of Scope (Phase 2A)
+
+- Linking PYQ to discussion thread automatically
+- Mock tests, streaks, Socket.IO, PWA, global search
+- PostgreSQL migration
