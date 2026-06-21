@@ -1,5 +1,6 @@
 require('dotenv').config();
 
+const path = require('path');
 const express = require('express');
 const cors = require('cors');
 const connectDB = require('./config/db');
@@ -52,9 +53,22 @@ app.use('/api/pyqs', pyqRoutes);
 app.use('/api/resources', resourceRoutes);
 app.use('/api/home', homeRoutes);
 
-app.all('*', (req, res, next) => {
-  next(new AppError(`Route ${req.originalUrl} not found`, 404));
-});
+if (process.env.NODE_ENV === 'production') {
+  const clientBuild = path.join(__dirname, '../client/build');
+  app.use(express.static(clientBuild));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api')) {
+      return next(new AppError(`Route ${req.originalUrl} not found`, 404));
+    }
+    res.sendFile(path.join(clientBuild, 'index.html'), (err) => {
+      if (err) next(err);
+    });
+  });
+} else {
+  app.all('*', (req, res, next) => {
+    next(new AppError(`Route ${req.originalUrl} not found`, 404));
+  });
+}
 
 app.use(errorHandler);
 

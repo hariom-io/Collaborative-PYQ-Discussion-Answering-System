@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { getSemesterCurriculum, getResources } from '../services/resourceService';
-import { getErrorMessage } from '../utils/helpers';
+import { BRANCHES, getErrorMessage } from '../utils/helpers';
 import AlertMessage from '../components/AlertMessage';
 import LoadingSpinner from '../components/LoadingSpinner';
 
-const BRANCHES = ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'];
 const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 
 const SemesterPyqs = () => {

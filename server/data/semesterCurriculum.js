@@ -1,4 +1,4 @@
-const BRANCHES = ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'];
+const BRANCHES = ['CSE', 'IT', 'ECE', 'ME'];
 
 const CURRICULUM = {
   CSE: {
@@ -31,17 +31,7 @@ const CURRICULUM = {
     7: ['Optical Communication', 'Elective III', 'Elective IV'],
     8: ['Project', 'Elective V'],
   },
-  EEE: {
-    1: ['Mathematics I', 'Physics', 'Basic Electrical', 'Programming'],
-    2: ['Mathematics II', 'Circuit Theory', 'Electronic Devices', 'Digital Logic'],
-    3: ['Network Analysis', 'Electrical Machines I', 'Power Systems I', 'COA'],
-    4: ['Electrical Machines II', 'Control Systems', 'Power Electronics', 'EM Theory'],
-    5: ['Power Systems II', 'Digital Electronics', 'Microprocessors', 'Measurements'],
-    6: ['Power System Analysis', 'HVDC', 'Elective I', 'Elective II'],
-    7: ['Renewable Energy', 'Elective III', 'Elective IV'],
-    8: ['Project', 'Elective V'],
-  },
-  Mechanical: {
+  ME: {
     1: ['Mathematics I', 'Physics', 'Engineering Graphics', 'Workshop'],
     2: ['Mathematics II', 'Strength of Materials', 'Thermodynamics', 'Manufacturing'],
     3: ['Fluid Mechanics', 'Kinematics of Machinery', 'Material Science', 'Machine Drawing'],
@@ -49,16 +39,6 @@ const CURRICULUM = {
     5: ['Design of Machine Elements', 'IC Engines', 'CAD/CAM', 'Industrial Engineering'],
     6: ['Automobile Engineering', 'Refrigeration', 'Elective I', 'Elective II'],
     7: ['Finite Element Methods', 'Elective III', 'Elective IV'],
-    8: ['Project', 'Elective V'],
-  },
-  Civil: {
-    1: ['Mathematics I', 'Physics', 'Engineering Graphics', 'Surveying'],
-    2: ['Mathematics II', 'Strength of Materials', 'Building Materials', 'Fluid Mechanics'],
-    3: ['Structural Analysis I', 'Geotechnical Engineering', 'Hydraulics', 'Surveying II'],
-    4: ['Structural Analysis II', 'Concrete Technology', 'Transportation', 'Environmental'],
-    5: ['Design of Structures', 'Water Resources', 'Construction Management', 'Steel Structures'],
-    6: ['Earthquake Engineering', 'Prestressed Concrete', 'Elective I', 'Elective II'],
-    7: ['Bridge Engineering', 'Elective III', 'Elective IV'],
     8: ['Project', 'Elective V'],
   },
 };

@@ -45,4 +45,4 @@ export const getBadgeInfo = (reputation) => {
 export const SEMESTERS = [1, 2, 3, 4, 5, 6, 7, 8];
 export const DIFFICULTIES = ['easy', 'medium', 'hard'];
 export const EXAMS = ['GATE', 'B.Tech End Sem', 'B.Tech Mid Sem', 'Placement', 'Other'];
-export const BRANCHES = ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'];
+export const BRANCHES = ['CSE', 'IT', 'ECE', 'ME'];

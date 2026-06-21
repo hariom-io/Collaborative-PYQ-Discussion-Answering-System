@@ -2,7 +2,7 @@ const DIFFICULTIES = ['easy', 'medium', 'hard'];
 
 const EXAMS = ['GATE', 'B.Tech End Sem', 'B.Tech Mid Sem', 'Placement', 'Other'];
 
-const BRANCHES = ['CSE', 'IT', 'ECE', 'EEE', 'Mechanical', 'Civil'];
+const BRANCHES = ['CSE', 'IT', 'ECE', 'ME'];
 
 const RESOURCE_FILE_TYPES = ['pdf', 'docx', 'ppt', 'pptx', 'image', 'other'];
 
